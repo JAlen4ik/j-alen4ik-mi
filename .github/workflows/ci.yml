@@ -1,0 +1,57 @@
+name: Static triage CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    # Both profiles must be evaluated. No automatic isolation downgrade.
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [netns, seccomp]
+    env:
+      ATW_ISOLATION_PROFILE: ${{ matrix.profile }}
+      ATW_LLM_MODEL: ""
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "22"
+      - name: Review tracked source tree
+        run: python scripts/check_public_tree.py --tracked
+      - name: Install system analyzers on disposable runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap libseccomp2 file binutils gcc yara poppler-utils openssl fonts-dejavu-core python3-pefile python3-defusedxml
+      - name: Install locked host/test dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-linux-py312.lock
+      - name: Verify actual worker isolation
+        run: python -m artifact_triage doctor
+      - name: Generate only inert source fixtures
+        run: |
+          python scripts/build_fixtures.py
+          python scripts/build_document_fixtures.py
+      - name: Tests
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/check_rules.py
+          node tests/ui_contract.mjs
+      - name: Local end-to-end checks
+        run: |
+          python scripts/laptop_check.py --require identify structure strings disasm yara
+          python scripts/evaluate.py --out "$RUNNER_TEMP/atw-evaluate"
+          python scripts/quality_check.py --repeat 2 --out "$RUNNER_TEMP/quality.json"

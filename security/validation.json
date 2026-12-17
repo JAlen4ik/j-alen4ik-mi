@@ -1,0 +1,187 @@
+{
+  "candidate": "0.3.0-dev.1",
+  "date": "2026-12-14",
+  "scope": "local compatibility-profile tests, no live malware, no real model inference",
+  "baseline_tests": {
+    "passed": 71,
+    "total": 71
+  },
+  "candidate_clean_venv_tests": {
+    "passed": 82,
+    "total": 82,
+    "python": "3.12.16",
+    "locked_packages": 21
+  },
+  "yara_controls": {
+    "positive": 26,
+    "omission": 54,
+    "other_profile": 25,
+    "rules": 26
+  },
+  "synthetic_http": {
+    "completed": 10,
+    "checks": {
+      "artifact_extraction": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "pe_eax_before_ret": true,
+      "source_reference_direct_calls": {
+        "main": true,
+        "write_notice": true
+      },
+      "pe_wx_section": true
+    },
+    "verdicts": {
+      "Inconclusive": 8,
+      "Suspicious": 1,
+      "Likely Benign": 1
+    },
+    "timing": {
+      "median_wall_ms": 406.5,
+      "min_wall_ms": 211,
+      "max_wall_ms": 711,
+      "max_tree_rss_mib": 77.5
+    }
+  },
+  "ordinary_http": {
+    "distinct_files": 49,
+    "runs": 78,
+    "repeated_files": 29,
+    "technically_passed": 78,
+    "formats": {
+      "PE": 14,
+      "ELF": 23,
+      "PDF": 2,
+      "Word DOCX": 2,
+      "PowerShell": 3,
+      "ZIP": 3,
+      "Text": 2
+    },
+    "verdicts": {
+      "Inconclusive": 78
+    },
+    "stage_statuses": {
+      "identify": {
+        "ok": 74,
+        "partial": 4
+      },
+      "structure": {
+        "ok": 49,
+        "partial": 21,
+        "skipped": 8
+      },
+      "strings": {
+        "ok": 52,
+        "partial": 18,
+        "skipped": 8
+      },
+      "yara": {
+        "ok": 70,
+        "skipped": 8
+      },
+      "capa": {
+        "unavailable": 58,
+        "skipped": 20
+      },
+      "floss": {
+        "unavailable": 58,
+        "skipped": 20
+      },
+      "die": {
+        "unavailable": 58,
+        "skipped": 20
+      },
+      "disasm": {
+        "partial": 39,
+        "ok": 19,
+        "skipped": 20
+      },
+      "ghidra": {
+        "unavailable": 58,
+        "skipped": 20
+      },
+      "ai": {
+        "skipped": 78
+      }
+    },
+    "with_possible_role": 13,
+    "with_identity_or_content": 49,
+    "with_yara_rule_match": 5,
+    "median_seconds": 0.76,
+    "min_seconds": 0.26,
+    "max_seconds": 2.01
+  },
+  "worker_probe": {
+    "socket_blocked": true,
+    "sample_read_only": true,
+    "cap_eff": "0000000000000000",
+    "isolation_profile": "seccomp",
+    "host_mount_visible": false,
+    "uid": 1000,
+    "available": {
+      "file": true,
+      "readelf": true,
+      "objdump": true,
+      "yara": true,
+      "capa": false,
+      "floss": false,
+      "diec": false,
+      "pdfinfo": true,
+      "pdftotext": true,
+      "defusedxml": true,
+      "ghidra": false,
+      "pefile": true
+    },
+    "versions": {
+      "file": "file-5.46",
+      "readelf": "GNU readelf (GNU Binutils for Debian) 2.44",
+      "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+      "yara": "4.5.4",
+      "pdfinfo": "pdfinfo version 25.03.0",
+      "pdftotext": "pdftotext version 25.03.0"
+    },
+    "ruleset": {
+      "version": "2026.12-r1",
+      "sha256": "1c8fdf1a1293b9aca1c3d27f4a4f982092e023a11dfc1266a59d7a5592b88d16",
+      "count": 26,
+      "levels": {
+        "context": 11,
+        "review": 14,
+        "control": 1
+      }
+    }
+  },
+  "strict_netns": {
+    "passed": false,
+    "error": "bubblewrap NETLINK_ROUTE socket operation not permitted",
+    "auto_fallback": false
+  },
+  "node_ui": "pass",
+  "chromium_desktop_mobile": "pass",
+  "pip_audit": {
+    "tool_version": "2.10.1",
+    "packages": 21,
+    "known_vulnerabilities": 0,
+    "skipped": 0
+  },
+  "bandit": {
+    "tool_version": "1.9.4",
+    "severity_counts": {
+      "MEDIUM": 10,
+      "LOW": 6
+    }
+  },
+  "not_validated": [
+    "real malware detection accuracy",
+    "real LLM semantic correctness",
+    "installed Ghidra/capa/FLOSS/DiE in this candidate",
+    "strict namespace profile on the target OS",
+    "GitHub hosted CI",
+    "independent production use"
+  ],
+  "publication": "not authorized; no public repo or submission"
+}

@@ -1,0 +1,22 @@
+name: Prepare source manifest (no publishing)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manifest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Check tracked source and produce a review manifest
+        run: |
+          python scripts/check_public_tree.py --tracked
+          git archive --format=tar HEAD > "$RUNNER_TEMP/preview.tar"
+          sha256sum "$RUNNER_TEMP/preview.tar"
+          echo "Preview only. A maintainer must separately approve any public tag or distribution."

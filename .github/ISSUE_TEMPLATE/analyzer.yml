@@ -1,0 +1,37 @@
+name: Analyzer contribution
+description: Propose a new static analyzer or parser adapter
+title: "[Analyzer]: "
+labels: ["adapter"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Official tool repository and version
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: License and installation method
+      description: Include upstream license and whether the tool is installed separately.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Formats, invocation, evidence kinds and failure modes
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Positive, negative and malformed synthetic cases
+    validations:
+      required: true
+  - type: checkboxes
+    id: isolation
+    attributes:
+      label: Isolation
+      options:
+        - label: The proposed analyzer never runs the sample or follows file-supplied network URLs.
+          required: true

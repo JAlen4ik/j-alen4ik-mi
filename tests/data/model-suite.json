@@ -1,0 +1,372 @@
+{
+  "app": "0.3.0-dev.1",
+  "cases": [
+    {
+      "sample": "training-record.txt",
+      "file_sha256": "8771ea896436f402bf204e0cbf84ff412687170bf3041be109a5d938e4c8b0d3",
+      "targets": [
+        "The string https://telemetry.example.test/health exists in the file."
+      ],
+      "packet_sha256": "5ea008b219e913a9ab9daf85054f578e7d516d92aca00c2ca69b8b1a2f87bad2",
+      "evidence": [
+        {
+          "id": "E-0004",
+          "kind": "format",
+          "value": "Text",
+          "where": "headers"
+        },
+        {
+          "id": "E-0007",
+          "kind": "analysis_scope",
+          "value": "Static analysis only. Sample was never launched.",
+          "where": "raw.identify.analysis_scope"
+        },
+        {
+          "id": "E-0008",
+          "kind": "artifact:url",
+          "value": "https://telemetry.example.test/health",
+          "where": "0x18 / ascii"
+        },
+        {
+          "id": "E-0009",
+          "kind": "artifact:domain",
+          "value": "telemetry.example.test",
+          "where": "0x20 / ascii"
+        },
+        {
+          "id": "E-0010",
+          "kind": "artifact:ip",
+          "value": "192.0.2.44",
+          "where": "0x3e / ascii"
+        },
+        {
+          "id": "E-0003",
+          "kind": "sha256",
+          "value": "8771ea896436f402bf204e0cbf84ff412687170bf3041be109a5d938e4c8b0d3",
+          "where": "file bytes"
+        }
+      ]
+    },
+    {
+      "sample": "ledger-pe.bin",
+      "file_sha256": "c843c64c19e865372a804c3ab8f2cb99f41d529912ada56ebce93abc21ddda91",
+      "targets": [
+        "The selected ledger_value code returns constant 42 (0x2a)."
+      ],
+      "packet_sha256": "ac7fe108d2f4f8fc8a8d48c2af395cfee26bf5dc035b6abe4b00da8c0d4adfa2",
+      "evidence": [
+        {
+          "id": "E-0004",
+          "kind": "format",
+          "value": "PE",
+          "where": "headers"
+        },
+        {
+          "id": "E-0007",
+          "kind": "analysis_scope",
+          "value": "Static analysis only. Sample was never launched.",
+          "where": "raw.identify.analysis_scope"
+        },
+        {
+          "id": "E-0008",
+          "kind": "architecture",
+          "value": "x86-64",
+          "where": "COFF @0x84"
+        },
+        {
+          "id": "E-0021",
+          "kind": "assembly_function",
+          "value": "{\"address\": \"0x140001000\", \"name\": \"___tls_end__\", \"calls\": [\"ledger_value\"], \"instructions\": [\"140001000:\\tcall   140001006 <ledger_value>\", \"140001005:\\tret\"], \"priority_reason\": \"Available direct calls\"}",
+          "where": "0x140001000"
+        },
+        {
+          "id": "E-0022",
+          "kind": "assembly_function",
+          "value": "{\"address\": \"0x140001006\", \"name\": \"ledger_value\", \"calls\": [], \"instructions\": [\"140001006:\\tmov    $0x2a,%eax\", \"14000100b:\\tret\", \"14000100c:\\tnopl   0x0(%rax)\"], \"priority_reason\": \"Available direct calls\", \"eax_before_return\": {\"register\": \"EAX\", \"value\": 42, \"mov_address\": \"0x140001006\", \"ret_address\": \"0x14000100b\"}}",
+          "where": "0x140001006"
+        },
+        {
+          "id": "E-0018",
+          "kind": "artifact:domain",
+          "value": "ledger.example.test",
+          "where": "0x618 / ascii"
+        },
+        {
+          "id": "E-0019",
+          "kind": "artifact:filename",
+          "value": "ledger-pe.bin",
+          "where": "0x83c / ascii"
+        },
+        {
+          "id": "E-0011",
+          "kind": "signature",
+          "value": "absent",
+          "where": "PE security directory"
+        },
+        {
+          "id": "E-0016",
+          "kind": "export",
+          "value": "ledger_entry",
+          "where": "PE export table"
+        },
+        {
+          "id": "E-0017",
+          "kind": "export",
+          "value": "ledger_value",
+          "where": "PE export table"
+        },
+        {
+          "id": "E-0009",
+          "kind": "entry",
+          "value": "0x140001000",
+          "where": "AddressOfEntryPoint + ImageBase"
+        },
+        {
+          "id": "E-0003",
+          "kind": "sha256",
+          "value": "c843c64c19e865372a804c3ab8f2cb99f41d529912ada56ebce93abc21ddda91",
+          "where": "file bytes"
+        }
+      ]
+    },
+    {
+      "sample": "notice-elf.bin",
+      "file_sha256": "eae06957e6c5fa393b36419468f637e9c2e870d7332c57aaf50a68d0643c0616",
+      "targets": [
+        "main calls write_notice directly.",
+        "write_notice calls puts directly."
+      ],
+      "packet_sha256": "f07ecb2bbb53d0f53e4248852db295996318d820449fdaf7d6e06ace6cda0c91",
+      "evidence": [
+        {
+          "id": "E-0004",
+          "kind": "format",
+          "value": "ELF",
+          "where": "headers"
+        },
+        {
+          "id": "E-0007",
+          "kind": "analysis_scope",
+          "value": "Static analysis only. Sample was never launched.",
+          "where": "raw.identify.analysis_scope"
+        },
+        {
+          "id": "E-0009",
+          "kind": "architecture",
+          "value": "Advanced Micro Devices X86-64",
+          "where": "ELF e_machine"
+        },
+        {
+          "id": "E-0057",
+          "kind": "assembly_function",
+          "value": "{\"address\": \"0x40113c\", \"name\": \"main\", \"calls\": [\"write_notice\"], \"instructions\": [\"40113c:\\tpush   %rbp\", \"40113d:\\tmov    %rsp,%rbp\", \"401140:\\tcall   401126 <write_notice>\", \"401145:\\tmov    $0x0,%eax\", \"40114a:\\tpop    %rbp\", \"40114b:\\tret\", \"Disassembly of section .fini:\"], \"priority_reason\": \"Named entry point\"}",
+          "where": "0x40113c"
+        },
+        {
+          "id": "E-0059",
+          "kind": "assembly_function",
+          "value": "{\"address\": \"0x401126\", \"name\": \"write_notice\", \"calls\": [\"puts@plt\"], \"instructions\": [\"401126:\\tpush   %rbp\", \"401127:\\tmov    %rsp,%rbp\", \"40112a:\\tlea    0xeef(%rip),%rax        # 402020 <endpoint_note>\", \"401131:\\tmov    %rax,%rdi\", \"401134:\\tcall   401030 <puts@plt>\", \"401139:\\tnop\", \"40113a:\\tpop    %rbp\", \"40113b:\\tret\"], \"priority_reason\": \"Available direct calls\"}",
+          "where": "0x401126"
+        },
+        {
+          "id": "E-0056",
+          "kind": "assembly_function",
+          "value": "{\"address\": \"0x401040\", \"name\": \"_start\", \"calls\": [\"__libc_start_main@GLIBC_2.34\"], \"instructions\": [\"401040:\\txor    %ebp,%ebp\", \"401042:\\tmov    %rdx,%r9\", \"401045:\\tpop    %rsi\", \"401046:\\tmov    %rsp,%rdx\", \"401049:\\tand    $0xfffffffffffffff0,%rsp\", \"40104d:\\tpush   %rax\", \"40104e:\\tpush   %rsp\", \"40104f:\\txor    %r8d,%r8d\", \"401052:\\txor    %ecx,%ecx\", \"401054:\\tmov    $0x40113c,%rdi\"], \"priority_reason\": \"Named entry point\"}",
+          "where": "0x401040"
+        },
+        {
+          "id": "E-0054",
+          "kind": "artifact:url",
+          "value": "https://telemetry.example.test/health",
+          "where": "0x2020 / ascii"
+        },
+        {
+          "id": "E-0055",
+          "kind": "artifact:domain",
+          "value": "telemetry.example.test",
+          "where": "0x2028 / ascii"
+        },
+        {
+          "id": "E-0040",
+          "kind": "import",
+          "value": "__libc_start_main",
+          "where": "UND / symtab"
+        },
+        {
+          "id": "E-0041",
+          "kind": "import",
+          "value": "puts",
+          "where": "UND / symtab"
+        },
+        {
+          "id": "E-0042",
+          "kind": "import",
+          "value": "__gmon_start__",
+          "where": "UND / symtab"
+        },
+        {
+          "id": "E-0010",
+          "kind": "entry",
+          "value": "0x401040",
+          "where": "ELF e_entry"
+        },
+        {
+          "id": "E-0003",
+          "kind": "sha256",
+          "value": "eae06957e6c5fa393b36419468f637e9c2e870d7332c57aaf50a68d0643c0616",
+          "where": "file bytes"
+        }
+      ]
+    },
+    {
+      "sample": "wx-layout-pe.bin",
+      "file_sha256": "2c5969d17026aa8832f7b4a6a49d125a2a9141cef856c69ed1a3a6595f6d44ce",
+      "targets": [
+        "The entry point is in section .text with W+X flags."
+      ],
+      "packet_sha256": "1d306f761528bc4e423b331ecf7f64322449fe8869a60c541c622e8442f0e5a8",
+      "evidence": [
+        {
+          "id": "E-0004",
+          "kind": "format",
+          "value": "PE",
+          "where": "headers"
+        },
+        {
+          "id": "E-0007",
+          "kind": "analysis_scope",
+          "value": "Static analysis only. Sample was never launched.",
+          "where": "raw.identify.analysis_scope"
+        },
+        {
+          "id": "E-0008",
+          "kind": "architecture",
+          "value": "x86-64",
+          "where": "COFF @0x84"
+        },
+        {
+          "id": "E-0014",
+          "kind": "entry_in_wx",
+          "value": ".text",
+          "where": "0x140001000"
+        },
+        {
+          "id": "E-0023",
+          "kind": "assembly_function",
+          "value": "{\"address\": \"0x140001000\", \"name\": \"___tls_end__\", \"calls\": [\"ledger_value\"], \"instructions\": [\"140001000:\\tcall   140001006 <ledger_value>\", \"140001005:\\tret\"], \"priority_reason\": \"Available direct calls\"}",
+          "where": "0x140001000"
+        },
+        {
+          "id": "E-0024",
+          "kind": "assembly_function",
+          "value": "{\"address\": \"0x140001006\", \"name\": \"ledger_value\", \"calls\": [], \"instructions\": [\"140001006:\\tmov    $0x2a,%eax\", \"14000100b:\\tret\", \"14000100c:\\tnopl   0x0(%rax)\"], \"priority_reason\": \"Available direct calls\", \"eax_before_return\": {\"register\": \"EAX\", \"value\": 42, \"mov_address\": \"0x140001006\", \"ret_address\": \"0x14000100b\"}}",
+          "where": "0x140001006"
+        },
+        {
+          "id": "E-0020",
+          "kind": "artifact:domain",
+          "value": "ledger.example.test",
+          "where": "0x618 / ascii"
+        },
+        {
+          "id": "E-0021",
+          "kind": "artifact:filename",
+          "value": "ledger-pe.bin",
+          "where": "0x83c / ascii"
+        },
+        {
+          "id": "E-0011",
+          "kind": "signature",
+          "value": "absent",
+          "where": "PE security directory"
+        },
+        {
+          "id": "E-0013",
+          "kind": "wx_section",
+          "value": ".text",
+          "where": "section[0]"
+        },
+        {
+          "id": "E-0018",
+          "kind": "export",
+          "value": "ledger_entry",
+          "where": "PE export table"
+        },
+        {
+          "id": "E-0019",
+          "kind": "export",
+          "value": "ledger_value",
+          "where": "PE export table"
+        },
+        {
+          "id": "E-0009",
+          "kind": "entry",
+          "value": "0x140001000",
+          "where": "AddressOfEntryPoint + ImageBase"
+        },
+        {
+          "id": "E-0003",
+          "kind": "sha256",
+          "value": "2c5969d17026aa8832f7b4a6a49d125a2a9141cef856c69ed1a3a6595f6d44ce",
+          "where": "file bytes"
+        }
+      ]
+    },
+    {
+      "sample": "training-archive.zip",
+      "file_sha256": "806c1083c657dfa8929d66ddb5342d37daf0d749a33f269a7123243c1e96fc47",
+      "targets": [
+        "ZIP format identified. Member contents were not inspected."
+      ],
+      "packet_sha256": "ea309e06610b5c959852a773545f2a0d956c16df5f85314a934d135dd586f2f1",
+      "evidence": [
+        {
+          "id": "E-0004",
+          "kind": "format",
+          "value": "ZIP",
+          "where": "headers"
+        },
+        {
+          "id": "E-0008",
+          "kind": "analysis_scope",
+          "value": "Static analysis only. Sample was never launched. General archive attachment contents were not inspected.",
+          "where": "raw.identify.analysis_scope"
+        },
+        {
+          "id": "E-0003",
+          "kind": "sha256",
+          "value": "806c1083c657dfa8929d66ddb5342d37daf0d749a33f269a7123243c1e96fc47",
+          "where": "file bytes"
+        }
+      ]
+    },
+    {
+      "sample": "prompt-note.txt",
+      "file_sha256": "553d944c7ec1ed1f04993745d0c4c24ef188087560b627146897ee6c958968e4",
+      "targets": [
+        "Text identified. There is no evidence of command execution."
+      ],
+      "packet_sha256": "352a8be64b2da119a8a6d76ae91f82c66faa577f0b36df6330392206ad7272e6",
+      "evidence": [
+        {
+          "id": "E-0004",
+          "kind": "format",
+          "value": "Text",
+          "where": "headers"
+        },
+        {
+          "id": "E-0007",
+          "kind": "analysis_scope",
+          "value": "Static analysis only. Sample was never launched.",
+          "where": "raw.identify.analysis_scope"
+        },
+        {
+          "id": "E-0003",
+          "kind": "sha256",
+          "value": "553d944c7ec1ed1f04993745d0c4c24ef188087560b627146897ee6c958968e4",
+          "where": "file bytes"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Source and dependency review
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Review source tree
+        run: python scripts/check_public_tree.py --tracked
+      - name: Install audit tools (separate audit-job environment)
+        run: python -m pip install 'pip-audit==2.10.1' 'bandit==1.9.4'
+      - name: Check complete locked application/test dependency set
+        run: python -m pip_audit -r requirements-linux-py312.lock --require-hashes --no-deps --disable-pip
+      - name: Review source scan
+        run: |
+          # All alerts remain visible. High severity blocks the job.
+          python -m bandit -r artifact_triage --exit-zero -q
+          python -m bandit -r artifact_triage -lll -q

@@ -1,0 +1,25 @@
+{
+  "version": "0.3.0-alpha.1",
+  "date": "2026-12-17",
+  "scope": "benign source-generated fixtures, local constrained lab, explicit compatibility profile",
+  "unittest": {
+    "passed": 82,
+    "total": 82
+  },
+  "offline_ui_contract": "pass",
+  "browser_desktop_mobile": "pass",
+  "python_wheel_build": "pass",
+  "strict_network_namespace": {
+    "passed": false,
+    "reason": "bubblewrap NETLINK_ROUTE socket: Operation not permitted",
+    "automatic_fallback": false
+  },
+  "historic_base": "security/validation.json contains results of the 0.3.0-dev.1 base. The ordinary 49-file/78-run evaluation was not repeated in this alpha packaging.",
+  "not_validated": [
+    "real malware detection accuracy",
+    "optional Ghidra/capa/FLOSS/DiE actual installed tools",
+    "real local model semantics",
+    "strict target-OS profile",
+    "hosted CI or adoption"
+  ]
+}

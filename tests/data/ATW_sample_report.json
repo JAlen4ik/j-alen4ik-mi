@@ -1,0 +1,1043 @@
+{
+  "schema_version": "1.2",
+  "yara": {
+    "status": "ok",
+    "message": "Applicable rules — 9 of 26. Matches — 1.",
+    "ruleset": {
+      "version": "2026.12-r1",
+      "sha256": "1c8fdf1a1293b9aca1c3d27f4a4f982092e023a11dfc1266a59d7a5592b88d16",
+      "count": 26,
+      "levels": {
+        "context": 11,
+        "review": 14,
+        "control": 1
+      }
+    },
+    "applicable": 9,
+    "targets": 1,
+    "hits": [
+      {
+        "rule": "ATW_training_marker",
+        "description": "Self-check · ATW training marker. Used only for self-checks.",
+        "where": "File bytes · $marker @0x600",
+        "evidence_ids": [
+          "E-0022"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rule": "wx",
+      "reason": "The static entry point is located in a writable and executable section.",
+      "evidence_ids": [
+        "E-0014",
+        "E-0013"
+      ]
+    }
+  ],
+  "analysis_id": "a8dbb9a9827f43db",
+  "file": {
+    "sha256": "2c5969d17026aa8832f7b4a6a49d125a2a9141cef856c69ed1a3a6595f6d44ce",
+    "md5": "41439c260f561a7f31c27be7e52e7449",
+    "sha1": "76dd4dfdaf64c16dfe3bd0522e3d3d85747d7af1",
+    "name": "wx-layout-pe.bin",
+    "size": 4830,
+    "format": "PE"
+  },
+  "executive_summary": "wx-layout-pe.bin · PE. The static entry point is located in a writable and executable section. Completed stages — 5 of 10.",
+  "verdict": {
+    "label": "Suspicious",
+    "rule": "wx",
+    "reason": "The static entry point is located in a writable and executable section.",
+    "evidence_ids": [
+      "E-0014",
+      "E-0013"
+    ],
+    "checks": [
+      {
+        "label": "SHA-256 comparison",
+        "detail": "No exact catalogue matches in this analysis.",
+        "evidence_ids": [
+          "E-0003"
+        ]
+      },
+      {
+        "label": "Structure PE",
+        "detail": "Sections in the sample — 4. Exports in the sample — 2.",
+        "evidence_ids": [
+          "E-0009",
+          "E-0018",
+          "E-0019"
+        ]
+      },
+      {
+        "label": "PE signature",
+        "detail": "No embedded PE signature. Catalogue signatures require a separate check.",
+        "evidence_ids": [
+          "E-0011"
+        ]
+      },
+      {
+        "label": "YARA",
+        "detail": "Applicable rules — 9 of 26. Matches — 1.",
+        "evidence_ids": [
+          "E-0022"
+        ]
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "value": ".text",
+      "evidence_ids": [
+        "E-0013"
+      ],
+      "location": "section[0]",
+      "kind": "wx_section",
+      "explanation": "Write and execute flags are set."
+    },
+    {
+      "value": ".text",
+      "evidence_ids": [
+        "E-0014"
+      ],
+      "location": "0x140001000",
+      "kind": "entry_in_wx",
+      "explanation": "Entry point in a W+X section."
+    },
+    {
+      "value": "ATW_training_marker",
+      "evidence_ids": [
+        "E-0022"
+      ],
+      "location": "File bytes · $marker @0x600",
+      "kind": "yara_match",
+      "explanation": "Self-check · ATW training marker. Used only for self-checks."
+    }
+  ],
+  "static_analysis": [
+    {
+      "status": "ok",
+      "message": "",
+      "elapsed_ms": 111,
+      "worker_started": true,
+      "id": "identify",
+      "name": "Identification"
+    },
+    {
+      "status": "ok",
+      "message": "",
+      "elapsed_ms": 185,
+      "worker_started": true,
+      "id": "structure",
+      "name": "File structure"
+    },
+    {
+      "status": "ok",
+      "message": "",
+      "elapsed_ms": 75,
+      "worker_started": true,
+      "id": "strings",
+      "name": "Strings and artifacts"
+    },
+    {
+      "status": "ok",
+      "message": "Applicable rules — 9 of 26. Matches — 1.",
+      "elapsed_ms": 109,
+      "worker_started": true,
+      "id": "yara",
+      "name": "YARA"
+    },
+    {
+      "status": "unavailable",
+      "message": "At service startup the worker could not find tool capa.",
+      "elapsed_ms": 0,
+      "worker_started": false,
+      "id": "capa",
+      "name": "capa"
+    },
+    {
+      "status": "unavailable",
+      "message": "At service startup the worker could not find tool floss.",
+      "elapsed_ms": 0,
+      "worker_started": false,
+      "id": "floss",
+      "name": "FLOSS"
+    },
+    {
+      "status": "unavailable",
+      "message": "At service startup the worker could not find tool diec.",
+      "elapsed_ms": 0,
+      "worker_started": false,
+      "id": "die",
+      "name": "Detect It Easy"
+    },
+    {
+      "status": "ok",
+      "message": "Disassembly sample. Function boundaries depend on symbols and format.",
+      "elapsed_ms": 110,
+      "worker_started": true,
+      "id": "disasm",
+      "name": "Disassembly"
+    },
+    {
+      "status": "unavailable",
+      "message": "At service startup the worker could not find tool ghidra.",
+      "elapsed_ms": 0,
+      "worker_started": false,
+      "id": "ghidra",
+      "name": "Ghidra Headless"
+    },
+    {
+      "id": "ai",
+      "name": "Local LLM",
+      "status": "skipped",
+      "message": "Local model disabled.",
+      "elapsed_ms": 0
+    }
+  ],
+  "reverse_engineering": {
+    "functions": [
+      {
+        "value": {
+          "address": "0x140001000",
+          "name": "___tls_end__",
+          "calls": [
+            "ledger_value"
+          ],
+          "instructions": [
+            "140001000:\tcall   140001006 <ledger_value>",
+            "140001005:\tret"
+          ],
+          "priority_reason": "Available direct calls"
+        },
+        "evidence_ids": [
+          "E-0023"
+        ],
+        "location": "0x140001000",
+        "kind": "assembly_function"
+      },
+      {
+        "value": {
+          "address": "0x140001006",
+          "name": "ledger_value",
+          "calls": [],
+          "instructions": [
+            "140001006:\tmov    $0x2a,%eax",
+            "14000100b:\tret",
+            "14000100c:\tnopl   0x0(%rax)"
+          ],
+          "priority_reason": "Available direct calls",
+          "eax_before_return": {
+            "register": "EAX",
+            "value": 42,
+            "mov_address": "0x140001006",
+            "ret_address": "0x14000100b"
+          }
+        },
+        "evidence_ids": [
+          "E-0024"
+        ],
+        "location": "0x140001006",
+        "kind": "assembly_function"
+      }
+    ],
+    "decompiled": 0,
+    "disassembled": 2
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "ledger.example.test",
+      "evidence_ids": [
+        "E-0020"
+      ],
+      "location": "0x618 / ascii",
+      "level": "candidate",
+      "intel_source": null
+    },
+    {
+      "type": "filename",
+      "value": "ledger-pe.bin",
+      "evidence_ids": [
+        "E-0021"
+      ],
+      "location": "0x83c / ascii",
+      "level": "observed_string",
+      "intel_source": null
+    }
+  ],
+  "attack": [],
+  "ai": {
+    "status": "skipped",
+    "message": "Local model disabled.",
+    "claims": [],
+    "rejected": [],
+    "elapsed_ms": 0
+  },
+  "potential_impact": "Infrastructure impact has not been established from this file.",
+  "investigation": [
+    "Check SHA-256 against EDR and available SIEM events. Correlate host, user and arrival time.",
+    "For an email origin, correlate Message-ID, recipients and attachment-opening events.",
+    "Correlate string artifacts with DNS, proxy or EDR telemetry for the incident period and confirm process attribution."
+  ],
+  "response": [
+    "Before changing the host, review execution and EDR context. Escalate confirmed activity to the responsible analyst."
+  ],
+  "limitations": [
+    "Static analysis. File execution, network connections, registry changes and host impact were not observed.",
+    "Files and strings can include misleading clues. Pseudocode depends on the decompiler and available symbols.",
+    "Authenticode container inspection is available. Full trust validation was not performed.",
+    "capa — At service startup the worker could not find tool capa.",
+    "FLOSS — At service startup the worker could not find tool floss.",
+    "Detect It Easy — At service startup the worker could not find tool diec.",
+    "Ghidra Headless — At service startup the worker could not find tool ghidra."
+  ],
+  "evidence": [
+    {
+      "id": "E-0001",
+      "stage": "intake",
+      "kind": "md5",
+      "value": "41439c260f561a7f31c27be7e52e7449",
+      "where": "file bytes",
+      "note": "Computed at intake."
+    },
+    {
+      "id": "E-0002",
+      "stage": "intake",
+      "kind": "sha1",
+      "value": "76dd4dfdaf64c16dfe3bd0522e3d3d85747d7af1",
+      "where": "file bytes",
+      "note": "Computed at intake."
+    },
+    {
+      "id": "E-0003",
+      "stage": "intake",
+      "kind": "sha256",
+      "value": "2c5969d17026aa8832f7b4a6a49d125a2a9141cef856c69ed1a3a6595f6d44ce",
+      "where": "file bytes",
+      "note": "Computed at intake."
+    },
+    {
+      "id": "E-0004",
+      "stage": "identify",
+      "kind": "format",
+      "value": "PE",
+      "where": "headers",
+      "note": ""
+    },
+    {
+      "id": "E-0005",
+      "stage": "identify",
+      "kind": "format_description",
+      "value": "PE32+ executable for MS Windows 5.02 (console), x86-64 (stripped to external PDB), 4 sections",
+      "where": "file -b",
+      "note": ""
+    },
+    {
+      "id": "E-0006",
+      "stage": "identify",
+      "kind": "entropy",
+      "value": 2.317,
+      "where": "whole file",
+      "note": "Entropy in bits per byte. It alone cannot establish packing."
+    },
+    {
+      "id": "E-0007",
+      "stage": "identify",
+      "kind": "analysis_scope",
+      "value": "Static analysis only. Sample was never launched.",
+      "where": "raw.identify.analysis_scope",
+      "note": "Scope of the current ATW profile."
+    },
+    {
+      "id": "E-0008",
+      "stage": "structure",
+      "kind": "architecture",
+      "value": "x86-64",
+      "where": "COFF @0x84",
+      "note": ""
+    },
+    {
+      "id": "E-0009",
+      "stage": "structure",
+      "kind": "entry",
+      "value": "0x140001000",
+      "where": "AddressOfEntryPoint + ImageBase",
+      "note": ""
+    },
+    {
+      "id": "E-0010",
+      "stage": "structure",
+      "kind": "pe_type",
+      "value": {
+        "dll": false,
+        "subsystem": 3
+      },
+      "where": "COFF Characteristics / OptionalHeader.Subsystem",
+      "note": ""
+    },
+    {
+      "id": "E-0011",
+      "stage": "structure",
+      "kind": "signature",
+      "value": "absent",
+      "where": "PE security directory",
+      "note": "Authenticode digest, revocation and trust chain were not checked."
+    },
+    {
+      "id": "E-0012",
+      "stage": "structure",
+      "kind": "section",
+      "value": ".text",
+      "where": "section[0]",
+      "note": "0xe0000020"
+    },
+    {
+      "id": "E-0013",
+      "stage": "structure",
+      "kind": "wx_section",
+      "value": ".text",
+      "where": "section[0]",
+      "note": "Write and execute flags are set."
+    },
+    {
+      "id": "E-0014",
+      "stage": "structure",
+      "kind": "entry_in_wx",
+      "value": ".text",
+      "where": "0x140001000",
+      "note": "Entry point in a W+X section."
+    },
+    {
+      "id": "E-0015",
+      "stage": "structure",
+      "kind": "section",
+      "value": ".rdata",
+      "where": "section[1]",
+      "note": "0x40000040"
+    },
+    {
+      "id": "E-0016",
+      "stage": "structure",
+      "kind": "section",
+      "value": ".edata",
+      "where": "section[2]",
+      "note": "0x40000040"
+    },
+    {
+      "id": "E-0017",
+      "stage": "structure",
+      "kind": "section",
+      "value": ".idata",
+      "where": "section[3]",
+      "note": "0x40000040"
+    },
+    {
+      "id": "E-0018",
+      "stage": "structure",
+      "kind": "export",
+      "value": "ledger_entry",
+      "where": "PE export table",
+      "note": ""
+    },
+    {
+      "id": "E-0019",
+      "stage": "structure",
+      "kind": "export",
+      "value": "ledger_value",
+      "where": "PE export table",
+      "note": ""
+    },
+    {
+      "id": "E-0020",
+      "stage": "strings",
+      "kind": "artifact:domain",
+      "value": "ledger.example.test",
+      "where": "0x618 / ascii",
+      "note": "Isolated string in the file."
+    },
+    {
+      "id": "E-0021",
+      "stage": "strings",
+      "kind": "artifact:filename",
+      "value": "ledger-pe.bin",
+      "where": "0x83c / ascii",
+      "note": "String in sample bytes."
+    },
+    {
+      "id": "E-0022",
+      "stage": "yara",
+      "kind": "yara_match",
+      "value": "ATW_training_marker",
+      "where": "File bytes · $marker @0x600",
+      "note": "Self-check · ATW training marker. Used only for self-checks."
+    },
+    {
+      "id": "E-0023",
+      "stage": "disasm",
+      "kind": "assembly_function",
+      "value": {
+        "address": "0x140001000",
+        "name": "___tls_end__",
+        "calls": [
+          "ledger_value"
+        ],
+        "instructions": [
+          "140001000:\tcall   140001006 <ledger_value>",
+          "140001005:\tret"
+        ],
+        "priority_reason": "Available direct calls"
+      },
+      "where": "0x140001000",
+      "note": "Available direct calls"
+    },
+    {
+      "id": "E-0024",
+      "stage": "disasm",
+      "kind": "assembly_function",
+      "value": {
+        "address": "0x140001006",
+        "name": "ledger_value",
+        "calls": [],
+        "instructions": [
+          "140001006:\tmov    $0x2a,%eax",
+          "14000100b:\tret",
+          "14000100c:\tnopl   0x0(%rax)"
+        ],
+        "priority_reason": "Available direct calls",
+        "eax_before_return": {
+          "register": "EAX",
+          "value": 42,
+          "mov_address": "0x140001006",
+          "ret_address": "0x14000100b"
+        }
+      },
+      "where": "0x140001006",
+      "note": "Available direct calls"
+    }
+  ],
+  "raw_artifacts": {
+    "identify": "/api/analyses/a8dbb9a9827f43db/raw/identify",
+    "structure": "/api/analyses/a8dbb9a9827f43db/raw/structure",
+    "strings": "/api/analyses/a8dbb9a9827f43db/raw/strings",
+    "yara": "/api/analyses/a8dbb9a9827f43db/raw/yara",
+    "capa": "/api/analyses/a8dbb9a9827f43db/raw/capa",
+    "floss": "/api/analyses/a8dbb9a9827f43db/raw/floss",
+    "die": "/api/analyses/a8dbb9a9827f43db/raw/die",
+    "disasm": "/api/analyses/a8dbb9a9827f43db/raw/disasm",
+    "ghidra": "/api/analyses/a8dbb9a9827f43db/raw/ghidra",
+    "ai": "/api/analyses/a8dbb9a9827f43db/raw/ai"
+  },
+  "provenance": {
+    "verdict_engine": "local-policy-v2",
+    "ai_role": "analyst_review_only",
+    "dynamic_execution": false,
+    "yara_sha256": "1c8fdf1a1293b9aca1c3d27f4a4f982092e023a11dfc1266a59d7a5592b88d16",
+    "app_version": "0.3.0-dev.1",
+    "policy_sha256": "92974e8dc0c44aa88ca5ce2f9911f921dcbb6b9dbbaa11177ecc3091134f0a78",
+    "model": null,
+    "base_tool_versions": {
+      "file": "file-5.46",
+      "readelf": "GNU readelf (GNU Binutils for Debian) 2.44",
+      "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+      "yara": "4.5.4",
+      "pdfinfo": "pdfinfo version 25.03.0",
+      "pdftotext": "pdftotext version 25.03.0"
+    },
+    "analysis_profile": "fddca1648f44118ebde4257a3410bcafc26edbbc81af7210a05690863f9fc9f8",
+    "isolation_profile": "seccomp"
+  },
+  "behavior": {
+    "purpose": [
+      {
+        "text": "PE for the Windows console subsystem · x86-64.",
+        "evidence_ids": [
+          "E-0010",
+          "E-0008"
+        ],
+        "source": "Fact"
+      }
+    ],
+    "identity": {
+      "text": "Windows executable-format (PE) file.",
+      "evidence_ids": [
+        "E-0004"
+      ]
+    },
+    "observations": [
+      {
+        "text": "Function ledger_value writes 42 to the result register and immediately returns.",
+        "evidence_ids": [
+          "E-0024"
+        ]
+      }
+    ],
+    "limits": [
+      "Selected machine-code fragments were inspected. Findings are limited to those fragments. Establish process behavior from EDR.",
+      "Product details could not be extracted from the version resource."
+    ],
+    "basis": {
+      "text": "The entry point falls inside section .text. Its header permits writing and executing code in the same region.",
+      "evidence_ids": [
+        "E-0014",
+        "E-0013"
+      ]
+    },
+    "followup": [
+      "Compare hash and version with a trusted distribution. Verify signature validity and expected publisher."
+    ]
+  },
+  "generated_at": "2026-12-14T06:48:58.915+00:00",
+  "raw_outputs": {
+    "identify": {
+      "file": {
+        "argv": [
+          "file",
+          "-b",
+          "--",
+          "/input/sample"
+        ],
+        "exit": 0,
+        "stdout": "PE32+ executable for MS Windows 5.02 (console), x86-64 (stripped to external PDB), 4 sections\n",
+        "stderr": "",
+        "truncated": false
+      },
+      "bytes_counted": 4830,
+      "format_basis": "headers",
+      "analysis_scope": "Static analysis only. Sample was never launched."
+    },
+    "structure": {
+      "headers": {
+        "machine": "0x8664",
+        "sections": [
+          {
+            "name": ".text",
+            "rva": "0x1000",
+            "virtual_size": 16,
+            "raw_size": 512,
+            "flags": "0xe0000020"
+          },
+          {
+            "name": ".rdata",
+            "rva": "0x2000",
+            "virtual_size": 80,
+            "raw_size": 512,
+            "flags": "0x40000040"
+          },
+          {
+            "name": ".edata",
+            "rva": "0x3000",
+            "virtual_size": 100,
+            "raw_size": 512,
+            "flags": "0x40000040"
+          },
+          {
+            "name": ".idata",
+            "rva": "0x4000",
+            "virtual_size": 24,
+            "raw_size": 512,
+            "flags": "0x40000040"
+          }
+        ],
+        "certificate": {
+          "offset": 0,
+          "size": 0,
+          "status": "absent",
+          "chain": "not_checked"
+        }
+      },
+      "objdump": {
+        "argv": [
+          "objdump",
+          "-p",
+          "/input/sample"
+        ],
+        "exit": 0,
+        "stdout": "\n/input/sample:     file format pei-x86-64\n\nCharacteristics 0x226\n\texecutable\n\tline numbers stripped\n\tlarge address aware\n\tdebugging information removed\n\nTime/Date\t\tThu Jan  1 06:00:00 1970\nMagic\t\t\t020b\t(PE32+)\nMajorLinkerVersion\t2\nMinorLinkerVersion\t44\nSizeOfCode\t\t0000000000000200\nSizeOfInitializedData\t0000000000000600\nSizeOfUninitializedData\t0000000000000000\nAddressOfEntryPoint\t0000000000001000\nBaseOfCode\t\t0000000000001000\nImageBase\t\t0000000140000000\nSectionAlignment\t00001000\nFileAlignment\t\t00000200\nMajorOSystemVersion\t4\nMinorOSystemVersion\t0\nMajorImageVersion\t0\nMinorImageVersion\t0\nMajorSubsystemVersion\t5\nMinorSubsystemVersion\t2\nWin32Version\t\t00000000\nSizeOfImage\t\t00005000\nSizeOfHeaders\t\t00000400\nCheckSum\t\t0000dfe9\nSubsystem\t\t00000003\t(Windows CUI)\nDllCharacteristics\t00000160\n\t\t\t\t\tHIGH_ENTROPY_VA\n\t\t\t\t\tDYNAMIC_BASE\n\t\t\t\t\tNX_COMPAT\nSizeOfStackReserve\t0000000000200000\nSizeOfStackCommit\t0000000000001000\nSizeOfHeapReserve\t0000000000100000\nSizeOfHeapCommit\t0000000000001000\nLoaderFlags\t\t00000000\nNumberOfRvaAndSizes\t00000010\n\nThe Data Directory\nEntry 0 0000000000003000 00000064 Export Directory [.edata (or where ever we found it)]\nEntry 1 0000000000004000 00000018 Import Directory [parts of .idata]\nEntry 2 0000000000000000 00000000 Resource Directory [.rsrc]\nEntry 3 0000000000000000 00000000 Exception Directory [.pdata]\nEntry 4 0000000000000000 00000000 Security Directory\nEntry 5 0000000000000000 00000000 Base Relocation Directory [.reloc]\nEntry 6 0000000000000000 00000000 Debug Directory\nEntry 7 0000000000000000 00000000 Description Directory\nEntry 8 0000000000000000 00000000 Special Directory\nEntry 9 0000000000000000 00000000 Thread Storage Directory [.tls]\nEntry a 0000000000000000 00000000 Load Configuration Directory\nEntry b 0000000000000000 00000000 Bound Import Directory\nEntry c 0000000000000000 00000000 Import Address Table Directory\nEntry d 0000000000000000 00000000 Delay Import Directory\nEntry e 0000000000000000 00000000 CLR Runtime Header\nEntry f 0000000000000000 00000000 Reserved\n\nThere is an import table in .idata at 0x140004000\n\nThe Import Tables (interpreted .idata section contents)\n vma:            Hint    Time      Forward  DLL       First\n                 Table   Stamp     Chain    Name      Thunk\n 00004000\t00000000 00000000 00000000 00000000 00000000\n\nThere is an export table in .edata at 0x140003000\n\nThe Export Tables (interpreted .edata section contents)\n\nExport Flags \t\t\t0\nTime/Date stamp \t\t0\nMajor/Minor \t\t\t0/0\nName \t\t\t\t000000000000303c ledger-pe.bin\nOrdinal Base \t\t\t1\nNumber in:\n\tExport Address Table \t\t00000002\n\t[Name Pointer/Ordinal] Table\t00000002\nTable Addresses\n\tExport Address Table \t\t0000000000003028\n\tName Pointer Table \t\t0000000000003030\n\tOrdinal Table \t\t\t0000000000003038\n\nExport Address Table -- Ordinal Base 1\n\t          Ordinal  Address  Type\n\t[   0] +base[   1] 00001000 Export RVA\n\t[   1] +base[   2] 00001006 Export RVA\n\n[Ordinal/Name Pointer] Table -- Ordinal Base 1\n\t          Ordinal   Hint Name\n\t[   0] +base[   1]  0000 ledger_entry\n\t[   1] +base[   2]  0001 ledger_value\n\n",
+        "stderr": "",
+        "truncated": false
+      }
+    },
+    "strings": {
+      "strings": [
+        {
+          "offset": 77,
+          "encoding": "ascii",
+          "text": "!This program cannot be run in DOS mode."
+        },
+        {
+          "offset": 392,
+          "encoding": "ascii",
+          "text": ".text"
+        },
+        {
+          "offset": 432,
+          "encoding": "ascii",
+          "text": ".rdata"
+        },
+        {
+          "offset": 471,
+          "encoding": "ascii",
+          "text": "@.edata"
+        },
+        {
+          "offset": 511,
+          "encoding": "ascii",
+          "text": "@.idata"
+        },
+        {
+          "offset": 1536,
+          "encoding": "ascii",
+          "text": "ATW_SYNTHETIC_RECORD_V1"
+        },
+        {
+          "offset": 1560,
+          "encoding": "ascii",
+          "text": "ledger.example.test"
+        },
+        {
+          "offset": 2108,
+          "encoding": "ascii",
+          "text": "ledger-pe.bin"
+        },
+        {
+          "offset": 2122,
+          "encoding": "ascii",
+          "text": "ledger_entry"
+        },
+        {
+          "offset": 2135,
+          "encoding": "ascii",
+          "text": "ledger_value"
+        },
+        {
+          "offset": 3396,
+          "encoding": "ascii",
+          "text": "__dll__"
+        },
+        {
+          "offset": 3684,
+          "encoding": "ascii",
+          "text": "__end__"
+        },
+        {
+          "offset": 3940,
+          "encoding": "ascii",
+          "text": "___RUNTIME_PSEUDO_RELOC_LIST__"
+        },
+        {
+          "offset": 3971,
+          "encoding": "ascii",
+          "text": "__data_start__"
+        },
+        {
+          "offset": 3986,
+          "encoding": "ascii",
+          "text": "___DTOR_LIST__"
+        },
+        {
+          "offset": 4001,
+          "encoding": "ascii",
+          "text": "___tls_start__"
+        },
+        {
+          "offset": 4016,
+          "encoding": "ascii",
+          "text": "__rt_psrelocs_start"
+        },
+        {
+          "offset": 4036,
+          "encoding": "ascii",
+          "text": "__dll_characteristics__"
+        },
+        {
+          "offset": 4060,
+          "encoding": "ascii",
+          "text": "__size_of_stack_commit__"
+        },
+        {
+          "offset": 4085,
+          "encoding": "ascii",
+          "text": "__size_of_stack_reserve__"
+        },
+        {
+          "offset": 4111,
+          "encoding": "ascii",
+          "text": "__major_subsystem_version__"
+        },
+        {
+          "offset": 4139,
+          "encoding": "ascii",
+          "text": "___crt_xl_start__"
+        },
+        {
+          "offset": 4157,
+          "encoding": "ascii",
+          "text": "___crt_xi_start__"
+        },
+        {
+          "offset": 4175,
+          "encoding": "ascii",
+          "text": "___crt_xi_end__"
+        },
+        {
+          "offset": 4191,
+          "encoding": "ascii",
+          "text": "__bss_start__"
+        },
+        {
+          "offset": 4205,
+          "encoding": "ascii",
+          "text": "___RUNTIME_PSEUDO_RELOC_LIST_END__"
+        },
+        {
+          "offset": 4240,
+          "encoding": "ascii",
+          "text": "__size_of_heap_commit__"
+        },
+        {
+          "offset": 4264,
+          "encoding": "ascii",
+          "text": "___crt_xd_end__"
+        },
+        {
+          "offset": 4280,
+          "encoding": "ascii",
+          "text": "___crt_xp_start__"
+        },
+        {
+          "offset": 4298,
+          "encoding": "ascii",
+          "text": "___crt_xp_end__"
+        },
+        {
+          "offset": 4314,
+          "encoding": "ascii",
+          "text": "__minor_os_version__"
+        },
+        {
+          "offset": 4335,
+          "encoding": "ascii",
+          "text": "__section_alignment__"
+        },
+        {
+          "offset": 4357,
+          "encoding": "ascii",
+          "text": "___crt_xd_start__"
+        },
+        {
+          "offset": 4375,
+          "encoding": "ascii",
+          "text": "__IAT_end__"
+        },
+        {
+          "offset": 4387,
+          "encoding": "ascii",
+          "text": "__RUNTIME_PSEUDO_RELOC_LIST__"
+        },
+        {
+          "offset": 4417,
+          "encoding": "ascii",
+          "text": "ledger_value"
+        },
+        {
+          "offset": 4430,
+          "encoding": "ascii",
+          "text": "__data_end__"
+        },
+        {
+          "offset": 4443,
+          "encoding": "ascii",
+          "text": "__CTOR_LIST__"
+        },
+        {
+          "offset": 4457,
+          "encoding": "ascii",
+          "text": "__bss_end__"
+        },
+        {
+          "offset": 4469,
+          "encoding": "ascii",
+          "text": "___crt_xc_end__"
+        },
+        {
+          "offset": 4485,
+          "encoding": "ascii",
+          "text": "___crt_xc_start__"
+        },
+        {
+          "offset": 4503,
+          "encoding": "ascii",
+          "text": "___CTOR_LIST__"
+        },
+        {
+          "offset": 4518,
+          "encoding": "ascii",
+          "text": "__file_alignment__"
+        },
+        {
+          "offset": 4537,
+          "encoding": "ascii",
+          "text": "__major_os_version__"
+        },
+        {
+          "offset": 4558,
+          "encoding": "ascii",
+          "text": "__IAT_start__"
+        },
+        {
+          "offset": 4572,
+          "encoding": "ascii",
+          "text": "__DTOR_LIST__"
+        },
+        {
+          "offset": 4586,
+          "encoding": "ascii",
+          "text": "__size_of_heap_reserve__"
+        },
+        {
+          "offset": 4611,
+          "encoding": "ascii",
+          "text": "___crt_xt_start__"
+        },
+        {
+          "offset": 4629,
+          "encoding": "ascii",
+          "text": "__subsystem__"
+        },
+        {
+          "offset": 4643,
+          "encoding": "ascii",
+          "text": "___tls_end__"
+        },
+        {
+          "offset": 4656,
+          "encoding": "ascii",
+          "text": "__major_image_version__"
+        },
+        {
+          "offset": 4680,
+          "encoding": "ascii",
+          "text": "__loader_flags__"
+        },
+        {
+          "offset": 4697,
+          "encoding": "ascii",
+          "text": "__rt_psrelocs_end"
+        },
+        {
+          "offset": 4715,
+          "encoding": "ascii",
+          "text": "__minor_subsystem_version__"
+        },
+        {
+          "offset": 4743,
+          "encoding": "ascii",
+          "text": "__minor_image_version__"
+        },
+        {
+          "offset": 4767,
+          "encoding": "ascii",
+          "text": "ledger_entry"
+        },
+        {
+          "offset": 4780,
+          "encoding": "ascii",
+          "text": "__RUNTIME_PSEUDO_RELOC_LIST_END__"
+        },
+        {
+          "offset": 4814,
+          "encoding": "ascii",
+          "text": "___crt_xt_end__"
+        }
+      ],
+      "usage": [],
+      "domain_filter": "libpsl",
+      "limits": {
+        "count": 2200,
+        "total_characters": 300000,
+        "characters": 768,
+        "unique_artifacts": 240
+      }
+    },
+    "yara": {
+      "ruleset": {
+        "version": "2026.12-r1",
+        "sha256": "1c8fdf1a1293b9aca1c3d27f4a4f982092e023a11dfc1266a59d7a5592b88d16",
+        "count": 26,
+        "levels": {
+          "context": 11,
+          "review": 14,
+          "control": 1
+        }
+      },
+      "targets": [
+        {
+          "source": "File bytes",
+          "profile": "pe",
+          "applicable": 9,
+          "cli": {
+            "argv": [
+              "yara",
+              "-f",
+              "-s",
+              "-a",
+              "8",
+              "-d",
+              "atw_profile=pe",
+              "/app/triage.yar",
+              "/input/sample"
+            ],
+            "exit": 0,
+            "stdout": "ATW_training_marker /input/sample\n0x600:$marker: ATW_SYNTHETIC_RECORD_V1\n",
+            "stderr": "",
+            "truncated": false
+          },
+          "matches": {
+            "ATW_training_marker": [
+              {
+                "offset": 1536,
+                "pattern": "$marker"
+              }
+            ]
+          }
+        }
+      ],
+      "applicable": 9,
+      "scanned": 1
+    },
+    "capa": {
+      "decision": "routing",
+      "format": "PE"
+    },
+    "floss": {
+      "decision": "routing",
+      "format": "PE"
+    },
+    "die": {
+      "decision": "routing",
+      "format": "PE"
+    },
+    "disasm": {
+      "objdump": {
+        "argv": [
+          "objdump",
+          "-d",
+          "--no-show-raw-insn",
+          "/input/sample"
+        ],
+        "exit": 0,
+        "stdout": "\n/input/sample:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n0000000140001000 <___tls_end__>:\n   140001000:\tcall   140001006 <ledger_value>\n   140001005:\tret\n\n0000000140001006 <ledger_value>:\n   140001006:\tmov    $0x2a,%eax\n   14000100b:\tret\n   14000100c:\tnopl   0x0(%rax)\n",
+        "stderr": "",
+        "truncated": false
+      }
+    },
+    "ghidra": {
+      "decision": "routing",
+      "format": "PE"
+    },
+    "ai": {}
+  }
+}

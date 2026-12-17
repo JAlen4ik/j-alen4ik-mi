@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "j-alen4ik-mi"
+version = "0.3.0a1"
+description = "Local, evidence-linked static file triage for SOC and DFIR"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "J_Alen4ik"}]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.141.1",
+    "starlette==1.6.0",
+    "uvicorn==0.52.1",
+    "pydantic==2.13.4",
+    "reportlab==4.4.9",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+test = ["httpx==0.28.1", "psutil==7.2.2", "defusedxml==0.7.1"]
+browser = ["playwright==1.62.0"]
+
+[project.scripts]
+atw = "artifact_triage.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["artifact_triage*"]
+
+[tool.setuptools.package-data]
+artifact_triage = ["web/*.html", "web/*.css", "web/*.js", "worker/*.py", "worker/*.java", "worker/*.yar"]

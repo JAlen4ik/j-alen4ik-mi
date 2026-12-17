@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a reproducible issue using synthetic inputs
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For a vulnerability, use private reporting (SECURITY.md). Do not attach malware, incident data, raw work reports or secrets."
+  - type: input
+    id: version
+    attributes:
+      label: ATW version and OS
+      description: Include the exact version and Linux / WSL release.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Use inert sample generators or a minimal non-sensitive case.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Relevant stage, status and tool version
+      description: Include sanitized diagnostic messages only.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Content check
+      options:
+        - label: I am not sharing sensitive files, secrets, customer data or live malware.
+          required: true
